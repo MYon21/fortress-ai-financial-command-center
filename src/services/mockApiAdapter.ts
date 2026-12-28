@@ -9,9 +9,10 @@ import type {
   Transaction,
 } from "../types/finance";
 import type { FortressApiAdapter } from "./apiAdapter";
+import { API_BASE_URL } from "../config/appMode";
 import { INITIAL_FINANCIAL_STATE } from "./mockData";
 
-const STORAGE_KEY = "fortress_financial_financial_state_v1";
+const STORAGE_KEY = "fortress_financial_state_v1";
 
 function cloneInitial(): FinancialState {
   return JSON.parse(JSON.stringify(INITIAL_FINANCIAL_STATE)) as FinancialState;
@@ -245,7 +246,7 @@ export class MockApiAdapter implements FortressApiAdapter {
 
   async fetchServerStatus(): Promise<ServerStatus | null> {
     try {
-      const res = await fetch("/api/status");
+      const res = await fetch(`${API_BASE_URL}/api/status`);
       if (!res.ok) return null;
       return (await res.json()) as ServerStatus;
     } catch {

@@ -1,0 +1,17 @@
+.git
+.vercel
+.aistudio
+node_modules
+dist
+backend/.venv
+backend/__pycache__
+**/__pycache__
+**/.pytest_cache
+backend/tests
+docs
+src
+public
+*.db
+*.sqlite3
+*.log
+.env*

@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Str
 from sqlalchemy import inspect, select, text
 from sqlalchemy.orm import Session
 
-from .config import APP_ENV, DISABLE_EXTERNAL_TRANSMISSION, IMPORTS_DIR, MAX_IMPORT_BYTES
+from .config import ALLOWED_ORIGINS, APP_ENV, DISABLE_EXTERNAL_TRANSMISSION, IMPORTS_DIR, MAX_IMPORT_BYTES
 from .database import Base, engine, get_db, SessionLocal
 from .engines import (
     KANBAN_TRANSITIONS,
@@ -225,7 +225,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],

@@ -10,7 +10,7 @@ import type {
   StatementBatchDetail,
   Transaction,
 } from "../types/finance";
-import { IS_VERCEL_DEMO_MODE } from "../config/appMode";
+import { API_BASE_URL, IS_VERCEL_DEMO_MODE } from "../config/appMode";
 import { INITIAL_FINANCIAL_STATE } from "./mockData";
 
 function normalizeStatementDetail(raw: Record<string, unknown>): StatementBatchDetail {
@@ -437,7 +437,7 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(path, { ...init, headers });
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
   if (!res.ok) {
     throw new BackendApiError(res.status, await parseErrorDetail(res));
   }
@@ -891,7 +891,7 @@ export const backendApi = {
     }
     const headers = new Headers();
     if (memoryAuthToken) headers.set("Authorization", `Bearer ${memoryAuthToken}`);
-    const res = await fetch(path, { headers });
+    const res = await fetch(`${API_BASE_URL}${path}`, { headers });
     if (!res.ok) {
       throw new BackendApiError(res.status, await parseErrorDetail(res));
     }
@@ -925,7 +925,7 @@ export const backendApi = {
       };
     }
     try {
-      const res = await fetch("/api/status");
+      const res = await fetch(`${API_BASE_URL}/api/status`);
       if (!res.ok) return null;
       return (await res.json()) as ServerStatus;
     } catch {

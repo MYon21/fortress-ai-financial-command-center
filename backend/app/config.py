@@ -34,6 +34,13 @@ APPROVAL_TTL_HOURS = int(os.getenv("FORTRESS_APPROVAL_TTL_HOURS", "72"))
 # Privacy invariant: disable external network transmission by default
 DISABLE_EXTERNAL_TRANSMISSION = os.getenv("FORTRESS_DISABLE_EXTERNAL_TRANSMISSION", "true").lower() != "false"
 
+# Comma-separated browser origins allowed to call the API (add the hosted frontend origin when deployed).
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FORTRESS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if origin.strip()
+]
+
 MAX_IMPORT_BYTES = int(os.getenv("FORTRESS_MAX_IMPORT_BYTES", str(10 * 1024 * 1024)))  # 10 MB
 MAX_PDF_PAGES = int(os.getenv("FORTRESS_MAX_PDF_PAGES", "40"))
 STATEMENT_RETENTION_DAYS = int(os.getenv("FORTRESS_STATEMENT_RETENTION_DAYS", "365"))

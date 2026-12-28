@@ -1,0 +1,29 @@
+# Fly.io config — hosted Live SQLite backend for FORTRESS FINANCIAL
+# Deploy from repo root: fly deploy --remote-only
+app = "fortress-financial-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  FORTRESS_ENV = "production"
+  FORTRESS_DATA_DIR = "/data"
+  FORTRESS_DISABLE_EXTERNAL_TRANSMISSION = "true"
+  # Comma-separated browser origins allowed by CORS (the deployed frontend)
+  FORTRESS_ALLOWED_ORIGINS = "https://fortress-financial-app.vercel.app"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[mounts]]
+  source = "fortress_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

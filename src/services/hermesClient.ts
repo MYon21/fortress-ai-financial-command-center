@@ -1,4 +1,4 @@
-import { IS_VERCEL_DEMO_MODE } from "../config/appMode";
+import { API_BASE_URL, IS_VERCEL_DEMO_MODE } from "../config/appMode";
 import { getBackendAuthToken } from "./backendApiAdapter";
 
 export interface CapabilityMatrixRow {
@@ -53,7 +53,7 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getBackendAuthToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
-  const res = await fetch(path, { ...init, headers });
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
   const data = await res.json();
   if (!res.ok) {
     throw new Error(typeof data?.detail === "string" ? data.detail : `HTTP ${res.status}`);
