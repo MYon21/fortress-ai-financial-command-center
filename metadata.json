@@ -1,0 +1,6 @@
+{
+  "name": "FORTRESS AI — Financial Command Center",
+  "description": "Local-first Family Budget and Wealth Builder command center with interactive AI Financial Mentor, real-time Gemini Live voice conversations, Gemini TTS, 7-column financial Kanban, and 20 integrated workspaces.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
