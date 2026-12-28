@@ -19,17 +19,49 @@ A futuristic, local-first Family Budget and Wealth Builder operating platform bu
 
 ## Live Demo & Deploy to Vercel
 
-**Live portfolio demo:** https://fortress-financial-app.vercel.app (Vercel project `fortress-financial`, repo `MYon21/fortress-financial`).
+**Live site:** https://fortress-financial-app.vercel.app (Vercel project `fortress-financial`, repo `MYon21/fortress-financial`). It opens in Demo Fixture Mode with fictional data; from **Settings → Mode & Live SQLite Backend Connection** you can register a household or sign in to the live backend.
 
-The repository is ready for Vercel's Vite preset as an isolated **portfolio demo** (fictional fixtures only, no backend calls):
+The repository is ready for Vercel's Vite preset:
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMYon21%2Ffortress-financial)
 
-Or from the Vercel dashboard: **Add New → Project → Import** `MYon21/fortress-financial` (no framework override or env vars needed — `vercel.json` sets them).
+Or from the Vercel dashboard: **Add New → Project → Import** `MYon21/fortress-financial`.
 
-- `vercel.json` sets `framework: vite`, `installCommand: npm ci`, `outputDirectory: dist`, and injects `VITE_DEMO_ONLY=true` into the build so the live backend / SQLite / AI endpoints are disabled and the fictional-data banner is shown.
-- `api/status.js` is a serverless function that answers `GET /api/status` with an honest "demo mode, unconfigured" capability report instead of probing a backend that isn't there.
-- The private FastAPI backend in `backend/` is **not** deployed to Vercel (it binds to 127.0.0.1 and stores data in local SQLite); live mode stays local-first.
+Two project environment variables (set in Vercel → Project → Settings → Environment Variables) control the build mode, and one more wires the live backend:
+
+| Variable | Value | Effect |
+| --- | --- | --- |
+| `VITE_DEMO_ONLY` | `true` | Isolated portfolio demo: no backend calls, fictional-data banner always shown. |
+| `VITE_DEMO_ONLY` | `false` | Live-capable build: Demo Fixture Mode by default, live SQLite login enabled. |
+| `FORTRESS_BACKEND_URL` | `https://<public-backend-url>` | Runtime URL of the live FastAPI backend. `api/proxy.js` forwards `/api/v2/*` to it server-side, so the browser stays same-origin (no CORS, no tunnel interstitial pages). |
+| `VITE_API_BASE_URL` | *(unset)* | Optional: lets the browser call the backend origin directly instead of through the Vercel proxy. Leave unset for the proxy setup. |
+
+- `vercel.json` sets `framework: vite`, `installCommand: npm ci`, `outputDirectory: dist`, rewrites `/api/v2/:path*` → `api/proxy.js` and everything else (except `/api/` and `/assets/`) → `index.html`, security headers, and immutable asset caching.
+- `api/proxy.js` proxies `/api/v2/*` to `FORTRESS_BACKEND_URL` with a 60 s function budget; `api/status.js` probes `<FORTRESS_BACKEND_URL>/api/v2/health` and reports `pythonApi: connected|offline` honestly.
+- The FastAPI backend in `backend/` is **not** deployed to Vercel (SQLite needs a persistent disk); live mode is hosted separately (below).
+
+## Live data mode (this PC + free tunnel)
+
+`backend/run_hosted.sh` starts a production-configured FastAPI + SQLite instance bound to `127.0.0.1:8010` (data in `~/.fortress_financial_runtime/production`, auto-generated `secret_key`, CORS limited to `FORTRESS_ALLOWED_ORIGINS`) and publishes it through a free Pinggy SSH tunnel (`ssh -p 443 -R 0:127.0.0.1:8010 a.pinggy.io`):
+
+```bash
+bash backend/run_hosted.sh
+# prints: FORTRESS FINANCIAL live backend ready on http://127.0.0.1:8010
+#         https://<random>.run.pinggy-free.link   <- public HTTPS origin
+curl https://<random>.run.pinggy-free.link/api/v2/health
+```
+
+The tunnel URL is random on every start. After restarting the tunnel, point the Vercel functions at the new origin (no frontend rebuild needed, but the Vercel CLI redeploys to apply the env change):
+
+```bash
+vercel env rm FORTRESS_BACKEND_URL production --yes --confirm-name FORTRESS_BACKEND_URL
+printf '%s' "https://<new-url>" | vercel env add FORTRESS_BACKEND_URL production
+vercel --prod
+```
+
+Then on the live site: **Settings → Mode & Live SQLite Backend Connection → Create Household & Connect** (or sign in) — the header switches to LIVE SQLITE.
+
+Notes: the site is only live-data-capable while this machine and the tunnel stay running; the free Pinggy tier shows a browser warning page for top-level navigations (irrelevant behind the Vercel server-side proxy, which is why the proxy approach is used) and may throttle long sessions; anyone can register a household through the proxy, so keep this a demo instance with no real financial data. `fly.toml` + `backend/Dockerfile` are an alternative container deploy for hosts with persistent volumes (Fly.io, Railway, Render disk).
 
 ## Quick Commands
 

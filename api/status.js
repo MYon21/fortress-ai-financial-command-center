@@ -1,12 +1,25 @@
 /**
  * Vercel Serverless Function — GET /api/status
  *
- * The Vercel deployment is the portfolio demo: there is no Express server,
- * no FastAPI backend, and no Gemini/Fish Audio keys. Report that honestly so
- * the UI shows "demo / unconfigured" instead of probing a backend that is
- * not there. Mirrors the response shape of the Express /api/status route.
+ * Reports capability status for the deployed frontend. When FORTRESS_BACKEND_URL
+ * is configured it probes the tunneled FastAPI backend (/api/v2/health) so the UI
+ * reflects real reachability instead of a hardcoded state. Gemini / Fish Audio /
+ * local runtimes are never available on Vercel and are reported as unconfigured.
  */
-export default function handler(req, res) {
+const BACKEND = (process.env.FORTRESS_BACKEND_URL || "").trim().replace(/\/+$/, "");
+
+async function probeBackend() {
+  if (!BACKEND) return false;
+  try {
+    const res = await fetch(`${BACKEND}/api/v2/health`, { signal: AbortSignal.timeout(4_000) });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export default async function handler(req, res) {
+  const online = await probeBackend();
   res.setHeader("Cache-Control", "no-store");
   res.status(200).json({
     geminiConfigured: false,
@@ -17,7 +30,7 @@ export default function handler(req, res) {
         status: "unconfigured",
         model: "s3-pro",
         voiceConfigured: false,
-        detail: "Vercel portfolio demo: voice synthesis is disabled. Run locally with FISH_API_KEY to enable it.",
+        detail: "Voice synthesis is disabled on Vercel. Run locally with FISH_API_KEY to enable it.",
       },
       geminiChat: {
         name: "Gemini Helium Mentor",
@@ -41,16 +54,18 @@ export default function handler(req, res) {
       },
       hermes: {
         name: "Hermes Agent Runtime",
-        status: "not_installed",
-        detail: "Not available on Vercel; the 10 deterministic skills run in the local Python backend.",
+        status: online ? "in_process_skills" : "offline",
+        detail: online
+          ? "10 deterministic skills served by the live backend"
+          : "Live backend tunnel is not reachable right now.",
       },
     },
     backend: {
-      pythonApi: "offline",
-      sqliteLedger: "offline",
-      hermesOrchestrator: "offline",
+      pythonApi: online ? "connected" : "offline",
+      sqliteLedger: online ? "connected" : "offline",
+      hermesOrchestrator: online ? "in_process_skills" : "offline",
       ollamaRuntime: "not_installed",
-      mockFixtureMode: true,
+      mockFixtureMode: !online,
     },
   });
 }

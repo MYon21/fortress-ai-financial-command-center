@@ -334,7 +334,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 FF
               </div>
               <span className="hidden xl:inline text-xs font-medium text-[#EAF6FF] whitespace-nowrap">
-                Fortress Family
+                {dataMode === "python-sqlite" ? state.householdName : "Fortress Family"}
               </span>
             </button>
           </div>

@@ -4,15 +4,12 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "build": {
-    "env": {
-      "VITE_DEMO_ONLY": "true"
-    }
-  },
-  "env": {
-    "VITE_DEMO_ONLY": "true"
+  "functions": {
+    "api/proxy.js": { "maxDuration": 60 },
+    "api/status.js": { "maxDuration": 15 }
   },
   "rewrites": [
+    { "source": "/api/v2/:path*", "destination": "/api/proxy?__path=:path*" },
     { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
