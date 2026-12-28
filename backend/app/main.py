@@ -1,4 +1,4 @@
-"""FORTRESS AI Phase 2 — FastAPI Financial Operating System."""
+"""FORTRESS FINANCIAL Phase 2 — FastAPI Financial Operating System."""
 
 from __future__ import annotations
 
@@ -214,7 +214,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="FORTRESS AI — Phase 2 Financial Operating System",
+    title="FORTRESS FINANCIAL — Phase 2 Financial Operating System",
     version="2.0.0",
     description=(
         "Local-first deterministic financial backend powered by FastAPI, SQLite, SQLAlchemy, "
@@ -249,7 +249,7 @@ async def value_error_handler(_req: Request, exc: ValueError):
 def health():
     return {
         "status": "ok",
-        "service": "fortress-ai-phase2",
+        "service": "fortress-financial-phase2",
         "environment": APP_ENV,
         "external_transmission_disabled": DISABLE_EXTERNAL_TRANSMISSION,
         "numeric_mode": "integer_cents_and_decimal",

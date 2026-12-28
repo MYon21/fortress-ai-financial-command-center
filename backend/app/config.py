@@ -1,4 +1,4 @@
-"""FORTRESS AI Phase 2 — Environment-isolated runtime configuration."""
+"""FORTRESS FINANCIAL Phase 2 — Environment-isolated runtime configuration."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ if APP_ENV not in {"development", "production", "test"}:
     APP_ENV = "development"
 
 # Keep databases, original imports, backups, and logs OUTSIDE version-controlled directories by default.
-_DEFAULT_ROOT = Path.home() / ".fortress_ai_runtime"
+_DEFAULT_ROOT = Path.home() / ".fortress_financial_runtime"
 DATA_ROOT = Path(os.getenv("FORTRESS_DATA_DIR", str(_DEFAULT_ROOT))).expanduser().resolve()
 ENV_DATA_DIR = DATA_ROOT / APP_ENV
 

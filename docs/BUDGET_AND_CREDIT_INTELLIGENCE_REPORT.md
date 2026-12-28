@@ -1,7 +1,7 @@
-# FORTRESS AI — Custom Budget Allocation & Credit Intelligence Center Report
+# FORTRESS FINANCIAL — Custom Budget Allocation & Credit Intelligence Center Report
 
 ## 1. Executive Summary
-Extended FORTRESS AI with the **Customizable 50/30/20 Budget Allocation Engine**, **Credit Intelligence Center**, **Two-Mode Metro 2 Consistency Analysis**, **Version-Controlled FCRA / Regulation V Legal Reference Library**, **Personalized Dispute Letter Generator**, **Dispute Case & Deadline Tracking**, **Safe Exports**, and **J.A.R.V.I.S. / Hermes / Kanban** integrations — preserving all existing Phase 1–6 features, Fish Audio voice integration, responsive design, and local-first privacy architecture.
+Extended FORTRESS FINANCIAL with the **Customizable 50/30/20 Budget Allocation Engine**, **Credit Intelligence Center**, **Two-Mode Metro 2 Consistency Analysis**, **Version-Controlled FCRA / Regulation V Legal Reference Library**, **Personalized Dispute Letter Generator**, **Dispute Case & Deadline Tracking**, **Safe Exports**, and **J.A.R.V.I.S. / Hermes / Kanban** integrations — preserving all existing Phase 1–6 features, Fish Audio voice integration, responsive design, and local-first privacy architecture.
 
 **Weighted Quality Score: 92 / 100** (all release-blocking checks passed; zero fabricated results).
 

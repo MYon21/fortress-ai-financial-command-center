@@ -192,7 +192,7 @@ function buildMentorSystemInstruction(
 
   // Immutable server-side safety boundaries — never overridable by user personality customization
   const lines = [
-    `You are ${p.assistantName}, operating within FORTRESS AI. Address the user as "${p.userAddress}" naturally and sparingly (never repeat acknowledgments excessively).`,
+    `You are ${p.assistantName}, operating within FORTRESS FINANCIAL. Address the user as "${p.userAddress}" naturally and sparingly (never repeat acknowledgments excessively).`,
     presetLine,
     lengthLine,
     humorLine,
@@ -1387,11 +1387,11 @@ async function startServer() {
   }
 
   server.listen(PORT, "0.0.0.0", () => {
-    console.log(`FORTRESS AI server listening on http://localhost:${PORT}`);
+    console.log(`FORTRESS FINANCIAL server listening on http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error("Failed to start FORTRESS AI server:", err);
+  console.error("Failed to start FORTRESS FINANCIAL server:", err);
   process.exit(1);
 });

@@ -1,4 +1,4 @@
-"""FORTRESS AI Phase 3 — Tests for capability discovery, 10-skill Hermes team,
+"""FORTRESS FINANCIAL Phase 3 — Tests for capability discovery, 10-skill Hermes team,
 deterministic tool use, prompt injection, voice router, privacy, automation,
 minimal-disclosure Telegram, and Emergency Stop."""
 

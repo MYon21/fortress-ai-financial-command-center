@@ -10,7 +10,7 @@ from .config import DATABASE_URL
 
 
 class Base(DeclarativeBase):
-    """Base declarative class for all FORTRESS AI models."""
+    """Base declarative class for all FORTRESS FINANCIAL models."""
 
 
 def build_engine(url: str = DATABASE_URL) -> Engine:

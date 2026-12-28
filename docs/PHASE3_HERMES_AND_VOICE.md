@@ -1,6 +1,6 @@
-# FORTRESS AI — Phase 3: Hermes Intelligence & Global Voice
+# FORTRESS FINANCIAL — Phase 3: Hermes Intelligence & Global Voice
 
-This document summarizes the Phase 3 architecture, honest host capability discovery, security safeguards, and verification status for FORTRESS AI.
+This document summarizes the Phase 3 architecture, honest host capability discovery, security safeguards, and verification status for FORTRESS FINANCIAL.
 
 ## 1. Honest Host Capability Discovery Matrix
 
@@ -65,7 +65,7 @@ Defined in `src/data/academyCurriculum.ts` and rendered in `AcademyWorkspace`:
 15. Financial Independence
 16. Generational Wealth
 
-Each module includes: core explanation, ELI15 summary, inline SVG concept diagram, practical exercise, interactive slider simulation, cheat sheet, printable lesson (`window.print()`), knowledge check quiz, and mastery tracking persisted in `localStorage` (`fortress_ai_academy_mastery_v1`).
+Each module includes: core explanation, ELI15 summary, inline SVG concept diagram, practical exercise, interactive slider simulation, cheat sheet, printable lesson (`window.print()`), knowledge check quiz, and mastery tracking persisted in `localStorage` (`fortress_financial_academy_mastery_v1`).
 
 ## 5. Global Voice Architecture & Interactive Sphere
 

@@ -1,5 +1,5 @@
 /**
- * FORTRESS AI — Version-Controlled FCRA & Regulation V Legal Reference Engine
+ * FORTRESS FINANCIAL — Version-Controlled FCRA & Regulation V Legal Reference Engine
  *
  * Consumer education & self-help document preparation ONLY — NOT legal advice or representation.
  * All citations, statutory summaries, deadlines, and CRA dispute addresses verified against

@@ -1,4 +1,4 @@
-"""Initial FORTRESS AI Phase 2 financial operating system schema.
+"""Initial FORTRESS FINANCIAL Phase 2 financial operating system schema.
 
 Revision ID: 0001_initial
 Revises:

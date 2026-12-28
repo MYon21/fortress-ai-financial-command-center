@@ -1,5 +1,5 @@
 /**
- * FORTRESS AI — Customizable 50/30/20 Budget Allocation Engine
+ * FORTRESS FINANCIAL — Customizable 50/30/20 Budget Allocation Engine
  *
  * Uses integer minor-unit (cent) arithmetic exclusively so allocated amounts
  * reconcile EXACTLY to available income with zero floating-point drift.

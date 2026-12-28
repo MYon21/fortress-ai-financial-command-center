@@ -608,12 +608,12 @@ export function WealthBuilderWorkspace() {
 
   return (
     <div className="space-y-4">
-      {/* Header matching FORTRESS AI | WEALTH BUILDER wireframe */}
+      {/* Header matching FORTRESS FINANCIAL | WEALTH BUILDER wireframe */}
       <div className="fortress-panel-bright corner-bracket rounded-lg p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#00D9FF]/25 pb-3">
           <div>
             <div className="font-mono-num text-[10px] uppercase tracking-[0.16em] text-[#00D9FF]">
-              FORTRESS AI | WEALTH BUILDER
+              FORTRESS FINANCIAL | WEALTH BUILDER
             </div>
             <h1 className="font-display text-lg font-bold tracking-[0.1em] uppercase text-[#EAF6FF] mt-0.5">
               Portfolio Intelligence &amp; Holdings
@@ -1151,12 +1151,12 @@ export function RetirementWorkspace() {
 
   return (
     <div className="space-y-4">
-      {/* Header matching FORTRESS AI | RETIREMENT PLANNING wireframe */}
+      {/* Header matching FORTRESS FINANCIAL | RETIREMENT PLANNING wireframe */}
       <div className="fortress-panel-bright corner-bracket rounded-lg p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#00D9FF]/25 pb-3">
           <div>
             <div className="font-mono-num text-[10px] uppercase tracking-[0.16em] text-[#00D9FF]">
-              FORTRESS AI | RETIREMENT PLANNING
+              FORTRESS FINANCIAL | RETIREMENT PLANNING
             </div>
             <h1 className="font-display text-lg font-bold tracking-[0.1em] uppercase text-[#EAF6FF] mt-0.5">
               Retirement Accounts &amp; Multi-Scenario Projections

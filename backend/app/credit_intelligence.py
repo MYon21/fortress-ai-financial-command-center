@@ -1,4 +1,4 @@
-"""FORTRESS AI — Credit Intelligence, Metro 2 Mode A/B & FCRA Deadline Engine (Python Parity).
+"""FORTRESS FINANCIAL — Credit Intelligence, Metro 2 Mode A/B & FCRA Deadline Engine (Python Parity).
 
 Local-first deterministic credit audit module.
 - Never invents CDIA Metro 2 codes or bypasses IP restrictions.

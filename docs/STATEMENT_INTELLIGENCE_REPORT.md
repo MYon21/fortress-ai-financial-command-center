@@ -1,4 +1,4 @@
-# FORTRESS AI — Bank Statement Intelligence & Automated Financial Integration Report
+# FORTRESS FINANCIAL — Bank Statement Intelligence & Automated Financial Integration Report
 
 **Date:** 2026-12-26  
 **Overall Honest Quality Score:** **92 / 100**  
@@ -7,7 +7,7 @@
 ---
 
 ## 1. Architecture & Integration Summary
-- Extended the existing FORTRESS AI frontend, FastAPI backend, SQLite ledger, Hermes team, J.A.R.V.I.S. mentor, Global Voice router, and Kanban board without rebuilding or removing Phase 1–4 features.
+- Extended the existing FORTRESS FINANCIAL frontend, FastAPI backend, SQLite ledger, Hermes team, J.A.R.V.I.S. mentor, Global Voice router, and Kanban board without rebuilding or removing Phase 1–4 features.
 - Added Alembic migration `0002_statement_intelligence.py` plus startup column backfill (`_ensure_statement_columns`) so existing SQLite databases migrate cleanly.
 - Created a shared canonical TypeScript contract (`StatementBatchDetail`, `StatementPreviewRow`, `DuplicateCandidateItem`, `TransferMatchItem`, `MerchantRuleItem`, `DataTrustLabel`) backed by both:
   - **Live Python SQLite mode** (`/api/v2/statements/*`, `/api/v2/rules/merchants`), and

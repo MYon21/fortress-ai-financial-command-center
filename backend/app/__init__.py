@@ -1,1 +1,1 @@
-"""FORTRESS AI Phase 2 backend package."""
+"""FORTRESS FINANCIAL Phase 2 backend package."""

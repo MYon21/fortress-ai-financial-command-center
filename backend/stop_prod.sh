@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DATA_DIR="${FORTRESS_DATA_DIR:-$HOME/.fortress_ai_runtime}"
+DATA_DIR="${FORTRESS_DATA_DIR:-$HOME/.fortress_financial_runtime}"
 PID_FILE="$DATA_DIR/production/fortress_api.pid"
 
 if [[ ! -f "$PID_FILE" ]]; then
@@ -11,7 +11,7 @@ fi
 
 PID="$(cat "$PID_FILE")"
 if kill -0 "$PID" 2>/dev/null; then
-  echo "Stopping FORTRESS AI FastAPI production service (PID $PID)..."
+  echo "Stopping FORTRESS FINANCIAL FastAPI production service (PID $PID)..."
   kill -TERM "$PID"
   sleep 2
   if kill -0 "$PID" 2>/dev/null; then

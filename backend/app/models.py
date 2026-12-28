@@ -1,4 +1,4 @@
-"""Versioned SQLAlchemy relational schema for FORTRESS AI Phase 2."""
+"""Versioned SQLAlchemy relational schema for FORTRESS FINANCIAL Phase 2."""
 
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ import type {
 import type { FortressApiAdapter } from "./apiAdapter";
 import { INITIAL_FINANCIAL_STATE } from "./mockData";
 
-const STORAGE_KEY = "fortress_ai_financial_state_v1";
+const STORAGE_KEY = "fortress_financial_financial_state_v1";
 
 function cloneInitial(): FinancialState {
   return JSON.parse(JSON.stringify(INITIAL_FINANCIAL_STATE)) as FinancialState;

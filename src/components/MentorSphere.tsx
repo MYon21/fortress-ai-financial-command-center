@@ -44,7 +44,7 @@ export function MentorSphere({
   compact = false,
   onClick,
   title = "J.A.R.V.I.S.",
-  subtitle = "FORTRESS AI INTELLIGENCE CORE",
+  subtitle = "FORTRESS FINANCIAL INTELLIGENCE CORE",
 }: MentorSphereProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef<VoiceState>(state);

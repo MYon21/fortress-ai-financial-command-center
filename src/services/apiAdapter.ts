@@ -11,7 +11,7 @@ import type {
 } from "../types/finance";
 
 /**
- * Replaceable API adapter contract for FORTRESS AI.
+ * Replaceable API adapter contract for FORTRESS FINANCIAL.
  * Phase 1 uses MockApiAdapter backed by localStorage fixtures.
  * Phase 2 can swap in a Python/SQLite/Hermes/Ollama HTTP adapter implementing this exact interface.
  */

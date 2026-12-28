@@ -216,15 +216,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#37DDF5]/80 bg-[#080D17] shadow-[0_0_12px_rgba(55,221,245,0.25)] shrink-0 overflow-hidden">
                 <img
-                  src="/assets/aistudio/Fortress_AI_Financial_OS_Emblem_8d6842c1.png"
-                  alt="Fortress AI Emblem"
+                  src="/assets/aistudio/Fortress_Financial_OS_Emblem_8d6842c1.png"
+                  alt="Fortress Financial Emblem"
                   className="h-full w-full object-cover"
                 />
               </div>
               <div className="leading-tight hidden sm:block">
                 <div className="flex items-center gap-2">
                   <span className="font-display text-sm font-bold tracking-[0.15em] text-[#F7F8FB] fortress-text-glow whitespace-nowrap">
-                    FORTRESS AI
+                    FORTRESS FINANCIAL
                   </span>
                   <span className="rounded bg-[#37DDF5]/15 px-1.5 py-0.5 font-mono-num text-[9px] font-semibold text-[#37DDF5] tracking-wider">
                     FINANCIAL OS
@@ -667,7 +667,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </h2>
             </div>
             <p className="text-xs leading-relaxed text-[#EAF6FF]/85">
-              FORTRESS AI only listens while you explicitly start a live voice session. Wake-word and continuous background listening are disabled by default.
+              FORTRESS FINANCIAL only listens while you explicitly start a live voice session. Wake-word and continuous background listening are disabled by default.
             </p>
             <p className="text-[11px] text-[#8194AA]">
               Processing scope: <span className="font-mono-num text-[#FFD166]">{voice.settings.processingScope}</span>.

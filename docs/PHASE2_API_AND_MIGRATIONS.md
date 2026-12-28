@@ -1,4 +1,4 @@
-# FORTRESS AI — Phase 2: API Reference, Migrations & Operations Guide
+# FORTRESS FINANCIAL — Phase 2: API Reference, Migrations & Operations Guide
 
 This document describes the Python FastAPI + SQLite Financial Operating System added alongside the existing Phase 1 React/Vite Command Center.
 
@@ -30,7 +30,7 @@ Interactive OpenAPI docs are available at `http://127.0.0.1:8000/docs`.
 
 ### Isolated Runtime Directory Layout
 
-By default, runtime files are written outside the repository under `~/.fortress_ai_runtime/{env}/` (override with `FORTRESS_DATA_DIR`):
+By default, runtime files are written outside the repository under `~/.fortress_financial_runtime/{env}/` (override with `FORTRESS_DATA_DIR`):
 
 - `db/` — SQLite database files
 - `imports/` — Preserved original CSV/XLSX uploads (SHA-256 checksummed)

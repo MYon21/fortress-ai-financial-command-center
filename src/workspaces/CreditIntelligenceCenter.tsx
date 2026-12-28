@@ -51,7 +51,7 @@ import {
 } from "../services/fcraLegalLibrary";
 import { formatCurrency } from "../utils/formatters";
 
-const VAULT_STORAGE_KEY = "fortress_ai_credit_vault_v1";
+const VAULT_STORAGE_KEY = "fortress_financial_credit_vault_v1";
 
 type CreditTab =
   | "overview"
@@ -501,7 +501,7 @@ export function CreditIntelligenceCenter() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="font-mono-num text-[10px] uppercase tracking-[0.16em] text-[#00D9FF]">
-              FORTRESS AI | CREDIT INTELLIGENCE CENTER
+              FORTRESS FINANCIAL | CREDIT INTELLIGENCE CENTER
             </div>
             <h1 className="font-display text-lg font-bold tracking-[0.1em] uppercase text-[#EAF6FF] mt-0.5">
               Credit Audit, Metro 2 Consistency &amp; Dispute Command
@@ -984,7 +984,7 @@ export function CreditIntelligenceCenter() {
               </span>
             </div>
             <p className="text-xs text-[#8194AA]">
-              FORTRESS AI respects CDIA intellectual property restrictions. Proprietary Metro 2® field definitions, compliance condition codes, and special comment tables are NOT invented or embedded. Enable Mode B only if you possess lawfully obtained current specifications and underlying furnisher data.
+              FORTRESS FINANCIAL respects CDIA intellectual property restrictions. Proprietary Metro 2® field definitions, compliance condition codes, and special comment tables are NOT invented or embedded. Enable Mode B only if you possess lawfully obtained current specifications and underlying furnisher data.
             </p>
             <label className="flex items-start gap-2 text-xs text-[#EAF6FF]">
               <input type="checkbox" checked={metro2Ack} onChange={(e) => setMetro2Ack(e.target.checked)} className="mt-0.5" />
@@ -1249,7 +1249,7 @@ export function CreditIntelligenceCenter() {
             )}
             <label className="flex items-start gap-2 text-[11px] text-[#EAF6FF] pt-1">
               <input type="checkbox" checked={letterApproved} onChange={(e) => setLetterApproved(e.target.checked)} className="mt-0.5" />
-              <span>I have reviewed every factual statement and approve this draft. I understand FORTRESS AI never auto-mails letters or provides legal representation.</span>
+              <span>I have reviewed every factual statement and approve this draft. I understand FORTRESS FINANCIAL never auto-mails letters or provides legal representation.</span>
             </label>
           </div>
 

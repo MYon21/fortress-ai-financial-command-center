@@ -1,4 +1,4 @@
-# FORTRESS AI — Security & Privacy Guide
+# FORTRESS FINANCIAL — Security & Privacy Guide
 
 ## Core Security Architecture
 

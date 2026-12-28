@@ -32,7 +32,7 @@ import {
 } from "../services/budgetAllocationEngine";
 import { formatCurrency } from "../utils/formatters";
 
-const ACTIVE_ALLOC_KEY = "fortress_ai_active_budget_allocation_v1";
+const ACTIVE_ALLOC_KEY = "fortress_financial_active_budget_allocation_v1";
 
 function loadActiveAllocation(): BudgetAllocationProposal | null {
   try {
@@ -187,7 +187,7 @@ export function SmartBudgetAllocationPanel({ mode = "budget" }: { mode?: "budget
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#00D9FF]/25 pb-3">
         <div>
           <div className="font-mono-num text-[10px] uppercase tracking-[0.16em] text-[#00D9FF]">
-            FORTRESS AI | SMART BUDGET ALLOCATION
+            FORTRESS FINANCIAL | SMART BUDGET ALLOCATION
           </div>
           <h2 className="font-display text-base font-bold tracking-[0.08em] uppercase text-[#EAF6FF] mt-0.5">
             Customizable 50/30/20 Allocation Engine

@@ -307,7 +307,7 @@ export function CommandCenterWorkspace() {
                 {voice.settings.personality.assistantName}
               </h1>
               <p className="font-mono-num text-[10px] tracking-[0.13em] uppercase text-[#00D9FF] mt-0.5">
-                FORTRESS AI INTELLIGENCE CORE ·{" "}
+                FORTRESS FINANCIAL INTELLIGENCE CORE ·{" "}
                 {dataMode === "python-sqlite" ? "Live SQLite Engine" : "Demo Fixture Mode"}
               </p>
             </div>
@@ -349,7 +349,7 @@ export function CommandCenterWorkspace() {
                 audioLevel={voice.audioLevel}
                 onClick={() => (isLive ? voice.stop() : voice.startConversation())}
                 title={voice.settings.personality.assistantName}
-                subtitle="FORTRESS AI INTELLIGENCE CORE"
+                subtitle="FORTRESS FINANCIAL INTELLIGENCE CORE"
               />
             </div>
           </div>

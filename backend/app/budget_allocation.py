@@ -1,4 +1,4 @@
-"""FORTRESS AI — Customizable 50/30/20 Budget Allocation Engine (Python Parity).
+"""FORTRESS FINANCIAL — Customizable 50/30/20 Budget Allocation Engine (Python Parity).
 
 Uses exact integer minor-unit (cents) and Decimal arithmetic with largest-remainder
 rounding (tie-break: Needs -> Savings/Extra Debt -> Wants) so allocated cents always

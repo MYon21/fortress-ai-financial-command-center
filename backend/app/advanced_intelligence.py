@@ -1,4 +1,4 @@
-"""FORTRESS AI — Advanced Financial Intelligence Extension Engine.
+"""FORTRESS FINANCIAL — Advanced Financial Intelligence Extension Engine.
 
 Single centralized source of truth reusing existing SQLite models and exact
 integer-cent / Decimal arithmetic from financial_engine.py. Never executes

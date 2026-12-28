@@ -1,4 +1,4 @@
-"""FORTRESS AI Phase 3 — Hermes Financial Team, Capability Discovery,
+"""FORTRESS FINANCIAL Phase 3 — Hermes Financial Team, Capability Discovery,
 Allowlisted Tool Registry, Voice Command Router, Automation & Minimal-Disclosure Telegram.
 
 All financial math strictly delegates to deterministic Phase 2 Python services.
@@ -762,7 +762,7 @@ def send_telegram_alert(title: str, body: str, include_amounts: bool = False) ->
 
     safe_title = _redact_financial_text(title) if not include_amounts else title
     safe_body = _redact_financial_text(body) if not include_amounts else body
-    preview = f"FORTRESS AI — {safe_title}\n{safe_body[:360]}"
+    preview = f"FORTRESS FINANCIAL — {safe_title}\n{safe_body[:360]}"
     digest = hashlib.sha256(preview.encode("utf-8")).hexdigest()[:12]
 
     if not token or not chat_id:

@@ -77,7 +77,7 @@ export function MentorWorkspace() {
             audioLevel={voice.audioLevel}
             compact
             title={voice.settings.personality.assistantName}
-            subtitle="FORTRESS AI INTELLIGENCE CORE"
+            subtitle="FORTRESS FINANCIAL INTELLIGENCE CORE"
             onClick={() => (isLive ? voice.stop() : voice.startConversation())}
           />
 

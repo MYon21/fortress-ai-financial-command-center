@@ -1,4 +1,4 @@
-# FORTRESS AI — Architecture Notes
+# FORTRESS FINANCIAL — Architecture Notes
 
 ## 1. Replaceable Backend Adapter
 

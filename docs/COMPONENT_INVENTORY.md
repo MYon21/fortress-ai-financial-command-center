@@ -1,4 +1,4 @@
-# Component Inventory — FORTRESS AI Phase 1
+# Component Inventory — FORTRESS FINANCIAL Phase 1
 
 ## Core Layout & Shared Controls
 

@@ -1,4 +1,4 @@
-# FORTRESS AI — Troubleshooting Guide
+# FORTRESS FINANCIAL — Troubleshooting Guide
 
 | Symptom | Likely Cause | Fix |
 | --- | --- | --- |

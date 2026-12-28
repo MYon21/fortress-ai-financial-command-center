@@ -1,4 +1,4 @@
-"""FORTRESS AI — Local-First Bank Statement Intelligence & Reconciliation Engine.
+"""FORTRESS FINANCIAL — Local-First Bank Statement Intelligence & Reconciliation Engine.
 
 Supports: CSV, XLSX, text-based PDF, OFX, QFX, QIF, and scanned PDF/JPG/PNG (honest OCR check).
 All arithmetic strictly uses integer minor units (cents) and Decimal.

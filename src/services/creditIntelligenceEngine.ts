@@ -1,5 +1,5 @@
 /**
- * FORTRESS AI — Credit Intelligence, Metro 2 Consistency & Dispute Case Engine
+ * FORTRESS FINANCIAL — Credit Intelligence, Metro 2 Consistency & Dispute Case Engine
  *
  * Local-first deterministic credit report analysis engine.
  * - Never requests credit bureau passwords or bank credentials.

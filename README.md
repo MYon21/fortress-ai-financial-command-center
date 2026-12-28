@@ -1,4 +1,4 @@
-# FORTRESS AI — Financial Operating System (Phases 1–4)
+# FORTRESS FINANCIAL — Personal Financial OS (Phases 1–4)
 
 A futuristic, local-first Family Budget and Wealth Builder operating platform built with React, TypeScript, Vite, Tailwind CSS, Recharts, Express, and a Python FastAPI + SQLite backend.
 
@@ -21,9 +21,9 @@ A futuristic, local-first Family Budget and Wealth Builder operating platform bu
 
 The repository is ready for Vercel's Vite preset as an isolated **portfolio demo** (fictional fixtures only, no backend calls):
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMYon21%2Ffortress-ai-financial-command-center)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMYon21%2Ffortress-financial-financial-command-center)
 
-Or from the Vercel dashboard: **Add New → Project → Import** `MYon21/fortress-ai-financial-command-center` (no framework override or env vars needed — `vercel.json` sets them).
+Or from the Vercel dashboard: **Add New → Project → Import** `MYon21/fortress-financial-financial-command-center` (no framework override or env vars needed — `vercel.json` sets them).
 
 - `vercel.json` sets `framework: vite`, `installCommand: npm ci`, `outputDirectory: dist`, and injects `VITE_DEMO_ONLY=true` into the build so the live backend / SQLite / AI endpoints are disabled and the fictional-data banner is shown.
 - `api/status.js` is a serverless function that answers `GET /api/status` with an honest "demo mode, unconfigured" capability report instead of probing a backend that isn't there.

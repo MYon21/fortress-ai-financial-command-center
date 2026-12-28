@@ -41,7 +41,7 @@ import {
 import { buildFinancialSnapshotText } from "../utils/formatters";
 import { useFinance } from "./FinanceContext";
 
-const VOICE_SETTINGS_STORAGE_KEY = "fortress_ai_voice_settings_v2";
+const VOICE_SETTINGS_STORAGE_KEY = "fortress_financial_voice_settings_v2";
 
 function createAudioContext(options?: AudioContextOptions): AudioContext {
   const Ctor =

@@ -1,4 +1,4 @@
-"""Comprehensive unit & integration test suite for FORTRESS AI Phase 2."""
+"""Comprehensive unit & integration test suite for FORTRESS FINANCIAL Phase 2."""
 
 from __future__ import annotations
 

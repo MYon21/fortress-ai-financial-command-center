@@ -42,7 +42,7 @@ import {
 import type { FinancialState } from "../types/finance";
 import { formatCurrency } from "../utils/formatters";
 
-const ACADEMY_MASTERY_KEY = "fortress_ai_academy_mastery_v1";
+const ACADEMY_MASTERY_KEY = "fortress_financial_academy_mastery_v1";
 
 function loadAcademyMastery(): Record<string, boolean> {
   try {
@@ -1032,7 +1032,7 @@ export function SettingsWorkspace() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "fortress-ai-fixture-export.json";
+    a.download = "fortress-financial-fixture-export.json";
     a.click();
     URL.revokeObjectURL(url);
     showNotice("Exported local fixture JSON backup.");

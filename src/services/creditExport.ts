@@ -1,5 +1,5 @@
 /**
- * FORTRESS AI — Credit Intelligence Safe Export Helpers
+ * FORTRESS FINANCIAL — Credit Intelligence Safe Export Helpers
  *
  * - Neutralizes spreadsheet formula injection (leading =, +, -, @, tab, CR).
  * - Supports redacted vs full exports (explicit user approval required before full export).
@@ -30,7 +30,7 @@ function triggerDownload(filename: string, content: string, mime: string) {
 }
 
 const REPORT_BANNER =
-  "INDEPENDENT ANALYSIS — Generated locally by FORTRESS AI. NOT an official Equifax, Experian, or TransUnion credit report.";
+  "INDEPENDENT ANALYSIS — Generated locally by FORTRESS FINANCIAL. NOT an official Equifax, Experian, or TransUnion credit report.";
 
 export function exportCreditAccountsCsv(vault: CreditVaultState, redact: boolean) {
   const header = [
@@ -184,12 +184,12 @@ export function exportCreditAuditSummaryHtml(vault: CreditVaultState, redact: bo
     )
     .join("");
 
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>FORTRESS AI Credit Audit Summary</title>
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>FORTRESS FINANCIAL Credit Audit Summary</title>
   <style>body{font-family:system-ui,sans-serif;color:#111;max-width:960px;margin:24px auto;padding:0 16px;}
   .banner{background:#fff8db;border:1px solid #d4a100;padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:18px;}
   table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;}th{background:#f2f5f9;}</style>
   </head><body>
-  <h1>FORTRESS AI — Credit Audit Summary</h1>
+  <h1>FORTRESS FINANCIAL — Credit Audit Summary</h1>
   <div class="banner"><strong>${REPORT_BANNER}</strong><br/>${LEGAL_DISCLAIMER}<br/>Redacted: ${redact ? "YES" : "NO"} | Generated: ${new Date().toISOString()}</div>
   <ul>
     <li>Unique Household Accounts: ${metrics.totalUniqueAccounts}</li>

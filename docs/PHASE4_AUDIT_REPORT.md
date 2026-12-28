@@ -1,4 +1,4 @@
-# FORTRESS AI — Phase 4 Audit Report
+# FORTRESS FINANCIAL — Phase 4 Audit Report
 
 ## 1. Honest Weighted Quality Score
 

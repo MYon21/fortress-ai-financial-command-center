@@ -1,4 +1,4 @@
-# FORTRESS AI — Deployment Guide (Private Local-First & Vercel Demo)
+# FORTRESS FINANCIAL — Deployment Guide (Private Local-First & Vercel Demo)
 
 ## A. Private Local-First Production Deployment
 

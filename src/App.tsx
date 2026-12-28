@@ -153,7 +153,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("FORTRESS AI UI error:", error, info.componentStack);
+    console.error("FORTRESS FINANCIAL UI error:", error, info.componentStack);
   }
 
   render() {

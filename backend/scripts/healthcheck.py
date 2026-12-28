@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-first system health check for FORTRESS AI production & development environments."""
+"""Local-first system health check for FORTRESS FINANCIAL production & development environments."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def run_healthcheck(env: str, data_dir: Path, api_url: str) -> dict:
 
 def main() -> int:
     env = os.getenv("FORTRESS_ENV", "production")
-    data_dir = Path(os.getenv("FORTRESS_DATA_DIR", str(Path.home() / ".fortress_ai_runtime"))).expanduser().resolve()
+    data_dir = Path(os.getenv("FORTRESS_DATA_DIR", str(Path.home() / ".fortress_financial_runtime"))).expanduser().resolve()
     api_url = os.getenv("FORTRESS_BACKEND_URL", "http://127.0.0.1:8000")
     result = run_healthcheck(env, data_dir, api_url)
     print(json.dumps(result, indent=2))

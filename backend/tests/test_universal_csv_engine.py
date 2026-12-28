@@ -1,4 +1,4 @@
-"""Unit tests for FORTRESS AI Universal Financial CSV Decimal parity engine."""
+"""Unit tests for FORTRESS FINANCIAL Universal Financial CSV Decimal parity engine."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""FORTRESS AI Phase 4 — Production Audit, Security, Financial Accuracy & Recovery Tests."""
+"""FORTRESS FINANCIAL Phase 4 — Production Audit, Security, Financial Accuracy & Recovery Tests."""
 
 from __future__ import annotations
 

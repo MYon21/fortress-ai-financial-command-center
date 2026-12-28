@@ -1,4 +1,4 @@
-"""Pure-Python Decimal parity engine for FORTRESS AI Universal Financial CSV Import/Export.
+"""Pure-Python Decimal parity engine for FORTRESS FINANCIAL Universal Financial CSV Import/Export.
 
 Mirrors the TypeScript engine (`src/services/universalCsvEngine.ts`) using exact
 `Decimal` arithmetic with `ROUND_HALF_UP` for monetary values (2 dp) and

@@ -173,12 +173,12 @@ def restore_encrypted_backup(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="FORTRESS AI encrypted SQLite backup & restore tool")
+    parser = argparse.ArgumentParser(description="FORTRESS FINANCIAL encrypted SQLite backup & restore tool")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_bak = sub.add_parser("backup", help="Create encrypted atomic SQLite backup")
     p_bak.add_argument("--env", default=os.getenv("FORTRESS_ENV", "production"))
-    p_bak.add_argument("--data-dir", default=os.getenv("FORTRESS_DATA_DIR", str(Path.home() / ".fortress_ai_runtime")))
+    p_bak.add_argument("--data-dir", default=os.getenv("FORTRESS_DATA_DIR", str(Path.home() / ".fortress_financial_runtime")))
 
     p_res = sub.add_parser("restore", help="Verify and restore encrypted SQLite backup")
     p_res.add_argument("--file", required=True)

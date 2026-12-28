@@ -1,4 +1,4 @@
-# FORTRESS AI — Fish Audio Voice Integration Report
+# FORTRESS FINANCIAL — Fish Audio Voice Integration Report
 
 ## 1. Executive Summary
 Fish Audio (`POST https://api.fish.audio/v1/tts`) has been integrated as the **default text-to-speech (TTS) provider** behind the centralized `VoiceController` (`VoiceContext.tsx`) and server-side Express proxy (`server.ts`), preserving all existing Phase 1–6 financial modules, Hermes agents, J.A.R.V.I.S. personality controls, Gemini Live/TTS fallback, and local browser speech fallback.

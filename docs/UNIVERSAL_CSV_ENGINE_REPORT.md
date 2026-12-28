@@ -1,4 +1,4 @@
-# FORTRESS AI — Universal Financial CSV Import & Export Extension Report
+# FORTRESS FINANCIAL — Universal Financial CSV Import & Export Extension Report
 
 **Date:** 2026-12-27  
 **Status:** Implemented & Verified  
@@ -90,7 +90,7 @@ Supported import formats: `.csv`, `.tsv`, `.txt` (10 MB max). Blocked: `.xlsm`, 
 ## 5. Database & Storage Notes
 
 - No destructive migrations were required: existing SQLite models in `backend/app/models.py` already cover core ledger, budget, bills, debt, savings goals, assets, liabilities, import batches, reconciliation, and audit logs.
-- Browser-side Wealth Builder & Retirement Planning records persist under `localStorage` key `fortress_ai_universal_csv_state_v1` with strict `demo` vs `production` separation (`getVisibleHoldings` / `getVisibleRetirementAccounts` exclude all `dataStatus === "demo"` rows in `production` mode).
+- Browser-side Wealth Builder & Retirement Planning records persist under `localStorage` key `fortress_financial_universal_csv_state_v1` with strict `demo` vs `production` separation (`getVisibleHoldings` / `getVisibleRetirementAccounts` exclude all `dataStatus === "demo"` rows in `production` mode).
 
 ---
 
@@ -161,7 +161,7 @@ Supported import formats: `.csv`, `.tsv`, `.txt` (10 MB max). Blocked: `.xlsm`, 
 
 ## 10. Remaining Limitations
 
-- Brokerage/retirement holdings entered in the browser live in `localStorage` (`fortress_ai_universal_csv_state_v1`) rather than syncing automatically to the optional local Python SQLite database unless connected via backend APIs.
+- Brokerage/retirement holdings entered in the browser live in `localStorage` (`fortress_financial_universal_csv_state_v1`) rather than syncing automatically to the optional local Python SQLite database unless connected via backend APIs.
 - No live brokerage market data feed is connected; valuations reflect the user's approved statement date and show stale warnings past 30 days.
 - Retirement projections use constant annual return rates net of fees rather than Monte Carlo sequence-of-returns simulation.
 
@@ -184,4 +184,4 @@ Supported import formats: `.csv`, `.tsv`, `.txt` (10 MB max). Blocked: `.xlsm`, 
 To roll back this extension cleanly without affecting prior features:
 1. Revert or remove `src/services/universalCsvEngine.ts`, `src/components/FinancialImportExportToolbar.tsx`, `backend/app/universal_csv_engine.py`, `backend/tests/test_universal_csv_engine.py`, and `docs/UNIVERSAL_CSV_ENGINE_REPORT.md`.
 2. Restore the previous versions of `src/workspaces/WealthWorkspaces.tsx`, `src/workspaces/CoreFinanceWorkspaces.tsx`, `src/workspaces/PlanningWorkspaces.tsx`, and `src/services/voiceController.ts`.
-3. Optionally clear browser `localStorage` key `fortress_ai_universal_csv_state_v1`.
+3. Optionally clear browser `localStorage` key `fortress_financial_universal_csv_state_v1`.

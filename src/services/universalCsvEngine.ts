@@ -513,7 +513,7 @@ export interface UniversalCsvStore {
   auditLog: Array<{ id: string; timestamp: string; moduleId: CsvModuleId; action: string; detail: string }>;
 }
 
-const UNIVERSAL_CSV_STORAGE_KEY = "fortress_ai_universal_csv_state_v1";
+const UNIVERSAL_CSV_STORAGE_KEY = "fortress_financial_universal_csv_state_v1";
 
 // Fixed-precision monetary & share helpers (avoid IEEE 754 drift)
 export function roundCents(value: number): number {

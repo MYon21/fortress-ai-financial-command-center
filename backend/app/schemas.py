@@ -1,4 +1,4 @@
-"""Pydantic v2 request/response validation schemas for FORTRESS AI Phase 2."""
+"""Pydantic v2 request/response validation schemas for FORTRESS FINANCIAL Phase 2."""
 
 from __future__ import annotations
 
