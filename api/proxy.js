@@ -43,7 +43,16 @@ export default async function handler(req, res) {
   let body;
   if (req.method !== "GET" && req.method !== "HEAD") {
     const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
+    let totalBytes = 0;
+    const MAX_PROXY_BYTES = 15 * 1024 * 1024;
+    for await (const chunk of req) {
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_PROXY_BYTES) {
+        res.status(413).json({ error: "payload_too_large", detail: "Request exceeds 15 MB limit." });
+        return;
+      }
+      chunks.push(chunk);
+    }
     body = chunks.length ? Buffer.concat(chunks) : undefined;
   }
 

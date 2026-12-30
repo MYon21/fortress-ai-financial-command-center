@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -143,6 +144,23 @@ from .security import (
     revoke_session_token,
     verify_password,
 )
+
+# Fixed-window rate stores for authentication endpoints (per IP + identifier).
+# Prevents login brute force and registration spam without external dependencies.
+_AUTH_RATE_WINDOWS: dict[str, list[float]] = {}
+
+
+def _auth_rate_check(identifier: str, limit: int = 10, window: float = 60.0) -> bool:
+    """Return True if the request is within the fixed-window rate budget."""
+    now = time.time()
+    window_start = now - window
+    times = [t for t in _AUTH_RATE_WINDOWS.get(identifier, []) if t > window_start]
+    if len(times) >= limit:
+        return False
+    times.append(now)
+    _AUTH_RATE_WINDOWS[identifier] = times
+    return True
+
 from .seed import seed_demo_household
 
 
@@ -236,7 +254,14 @@ app.add_middleware(
 async def security_headers_middleware(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), geolocation=(), microphone=()"
+    response.headers[
+        "Content-Security-Policy"
+    ] = "default-src 'self'; frame-ancestors 'none'; base-uri 'self';"
+    if request.headers.get("x-forwarded-proto") == "https" or request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
 
 
@@ -265,7 +290,10 @@ def get_data_dictionary():
 
 
 @app.post("/api/v2/auth/register", status_code=201)
-def register(payload: RegisterRequest, db: Session = Depends(get_db)):
+def register(payload: RegisterRequest, request: Request, db: Session = Depends(get_db)):
+    client = request.client.host if request.client else "unknown"
+    if not _auth_rate_check(f"{client}:register", limit=60, window=60.0):
+        raise HTTPException(status_code=429, detail="Too many registration attempts. Wait briefly and retry.")
     email = payload.email.strip().lower()
     existing = db.execute(select(Member).where(Member.email == email)).scalar_one_or_none()
     if existing:
@@ -297,8 +325,11 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @app.post("/api/v2/auth/login")
-def login(payload: LoginRequest, db: Session = Depends(get_db)):
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    client = request.client.host if request.client else "unknown"
     email = payload.email.strip().lower()
+    if not _auth_rate_check(f"{client}:login:{email}", limit=30, window=60.0):
+        raise HTTPException(status_code=429, detail="Too many login attempts. Wait briefly and retry.")
     member = db.execute(select(Member).where(Member.email == email)).scalar_one_or_none()
     if not member or not member.is_active or not verify_password(payload.password, member.password_hash):
         raise HTTPException(status_code=401, detail="Invalid email or password.")

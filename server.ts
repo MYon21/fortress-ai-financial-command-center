@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import http from "node:http";
+import http, { type IncomingMessage } from "node:http";
 import path from "node:path";
 import fs from "node:fs";
 import express, { type Request, type Response } from "express";
@@ -33,6 +33,65 @@ function isValidHttpUrl(raw: string): boolean {
 }
 
 const BACKEND_BASE = isValidHttpUrl(FORTRESS_BACKEND_URL) ? FORTRESS_BACKEND_URL : "http://127.0.0.1:8000";
+
+// ---------- Server hardening: bind host, CORS allowlist, rate limits, admin key ---------- //
+// Bind to loopback by default so the paid TTS/mentor/proxy endpoints are not
+// exposed on the LAN. Override with FORTRESS_HOST (or HOST) only when intentional.
+const HOST = (process.env.FORTRESS_HOST || process.env.HOST || "127.0.0.1").trim();
+
+const ALLOWED_CORS_ORIGINS = new Set(
+  (process.env.FORTRESS_ALLOWED_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+);
+
+function isLoopbackIp(ip: string): boolean {
+  return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1" || ip === "localhost" || ip.startsWith("127.");
+}
+
+function adminAuthorized(req: Request): boolean {
+  const expected = process.env.FORTRESS_ADMIN_KEY;
+  if (!expected) return isLoopbackIp(req.ip ?? "");
+  const given = req.headers["x-admin-key"];
+  return typeof given === "string" && given.length > 0 && given === expected;
+}
+
+// Fixed-window in-memory rate limiter (per IP + route key). Protects the paid
+// TTS/mentor endpoints and the voice socket from abuse and API-key burn.
+interface RateWindow { hits: number; reset: number; }
+const rateWindows = new Map<string, RateWindow>();
+function rateWindow(key: string, limit: number, windowMs: number): { allowed: boolean; retryAfter: number } {
+  const now = Date.now();
+  const current = rateWindows.get(key);
+  if (!current || now > current.reset) {
+    rateWindows.set(key, { hits: 1, reset: now + windowMs });
+    return { allowed: true, retryAfter: 0 };
+  }
+  current.hits += 1;
+  return { allowed: current.hits <= limit, retryAfter: Math.max(0, Math.ceil((current.reset - now) / 1000)) };
+}
+
+const ROUTE_LIMITS: Array<{ test(path: string): boolean; limit: number; windowMs: number }> = [
+  { test: (p) => p === "/api/mentor/chat", limit: 30, windowMs: 60_000 },
+  { test: (p) => p === "/api/tts", limit: 20, windowMs: 60_000 },
+  { test: (p) => p.startsWith("/api/tts/fish"), limit: 30, windowMs: 60_000 },
+];
+
+function rateLimitFor(path: string, ip: string): { allowed: boolean; retryAfter: number } {
+  const match = ROUTE_LIMITS.find((rule) => rule.test(path));
+  if (!match) return { allowed: true, retryAfter: 0 };
+  return rateWindow(`${ip}:${path}`, match.limit, match.windowMs);
+}
+
+// Sweep stale rate windows every 10 minutes so long-running servers stay bounded.
+const rateSweep = setInterval(() => {
+  const now = Date.now();
+  for (const [key, w] of rateWindows.entries()) {
+    if (now > w.reset) rateWindows.delete(key);
+  }
+}, 600_000);
+rateSweep.unref?.();
 
 async function probePythonBackend(): Promise<{ online: boolean; environment?: string; numericMode?: string }> {
   try {
@@ -546,8 +605,27 @@ async function startServer() {
 
   app.use((_req: Request, res: Response, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "no-referrer");
-    res.setHeader("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)");
+    res.setHeader(
+      "Permissions-Policy",
+      "camera=(), geolocation=(), microphone=(self)",
+    );
+    // Content Security Policy: same-origin scripts/styles only, web fonts from
+    // Google's domains, no framing, no base-uri overrides.
+    const csp =
+      "default-src 'self'; " +
+      "script-src 'self'; " +
+      "style-src 'self' https://fonts.googleapis.com; " +
+      "font-src https://fonts.gstatic.com; " +
+      "img-src 'self' data:; " +
+      "connect-src 'self'; " +
+      "frame-ancestors 'none'; " +
+      "base-uri 'self';";
+    res.setHeader("Content-Security-Policy", csp);
+    if (_req.secure || _req.headers["x-forwarded-proto"] === "https") {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
     next();
   });
 
@@ -608,6 +686,37 @@ async function startServer() {
         detail: "Python FastAPI backend is offline. Start it via ./backend/run_dev.sh or continue in Demo Mode.",
       });
     }
+  });
+
+  // CORS allowlist: browsers may only call these APIs from allowed origins.
+  // The frontend is served same-origin by this same server, so this is defense
+  // in depth for direct API calls from other origins.
+  app.use((req: Request, res: Response, next) => {
+    const origin = req.headers.origin;
+    if (origin && ALLOWED_CORS_ORIGINS.has(origin)) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Admin-Key");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+      res.setHeader("Access-Control-Max-Age", "86400");
+    }
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  // Rate limit paid/sensitive routes per client IP (429 with Retry-After).
+  app.use((req: Request, res: Response, next) => {
+    const { allowed, retryAfter } = rateLimitFor(req.url, req.ip ?? "");
+    if (!allowed) {
+      res.status(429).setHeader("Retry-After", String(retryAfter || 1)).json({
+        error: "rate_limited",
+        message: "Too many requests. Wait briefly and retry.",
+      });
+      return;
+    }
+    next();
   });
 
   app.use(express.json({ limit: "1mb" }));
@@ -812,6 +921,13 @@ async function startServer() {
   });
 
   app.put("/api/voice/config", (req: Request, res: Response) => {
+    if (!adminAuthorized(req)) {
+      res.status(403).json({
+        error: "forbidden",
+        detail: "Voice configuration changes are restricted to localhost unless FORTRESS_ADMIN_KEY is set and the X-Admin-Key header matches.",
+      });
+      return;
+    }
     const sanitized = sanitizeSharedVoiceConfig(req.body);
     if (!sanitized) {
       res.status(400).json({ error: "Invalid voice configuration payload." });
@@ -830,6 +946,13 @@ async function startServer() {
   });
 
   app.post("/api/tts/fish/limits", (req: Request, res: Response) => {
+    if (!adminAuthorized(req)) {
+      res.status(403).json({
+        error: "forbidden",
+        detail: "Fish Audio limit changes are restricted to localhost unless FORTRESS_ADMIN_KEY is set and the X-Admin-Key header matches.",
+      });
+      return;
+    }
     const rawDaily = Number(req.body?.dailyCharLimit);
     const rawMonthly = Number(req.body?.monthlySpendLimitUsd);
     if (Number.isFinite(rawDaily)) {
@@ -1186,7 +1309,18 @@ async function startServer() {
   // WebSocket bridge for Gemini Live API (gemini-4-live)
   const wss = new WebSocketServer({ server, path: "/live", maxPayload: 256 * 1024 });
 
-  wss.on("connection", (clientWs: WebSocket) => {
+  wss.on("connection", (clientWs: WebSocket, req: IncomingMessage) => {
+    const wsIp = req.socket?.remoteAddress ?? "";
+    const { allowed, retryAfter } = rateWindow(`ws:${wsIp}:/live`, 15, 60_000);
+    if (!allowed) {
+      try {
+        clientWs.close(1013, "Too many connections. Wait briefly and retry.");
+      } catch {
+        // ignore close errors
+      }
+      return;
+    }
+
     let liveSession: Awaited<ReturnType<typeof liveAi.live.connect>> | null = null;
     let isClosing = false;
 
@@ -1386,8 +1520,8 @@ async function startServer() {
     }
   }
 
-  server.listen(PORT, "0.0.0.0", () => {
-    console.log(`FORTRESS FINANCIAL server listening on http://localhost:${PORT}`);
+  server.listen(PORT, HOST, () => {
+    console.log(`FORTRESS FINANCIAL server listening on http://${HOST}:${PORT}`);
   });
 }
 
